@@ -1,6 +1,7 @@
 import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 
+import { toolResult } from '../../result.js';
 import { suggestSubstitutionsHandler } from './handler.js';
 import { inputSchema, outputSchema } from './schemas.js';
 
@@ -17,17 +18,15 @@ export function registerSuggestSubstitutionsTool(server: McpServer): void {
     },
     ({ chord, key }): CallToolResult => {
       const result = suggestSubstitutionsHandler(chord, key);
-      const tritone = result.tritoneSub?.symbol ?? '-';
-      const secV = result.secondaryDominant?.symbol ?? '-';
-      return {
-        content: [
-          {
-            type: 'text',
-            text: `Subs for ${chord} in ${key}: tritone=${tritone}, secV=${secV}, borrowed=${result.borrowedChords.length}, modal=${result.modalInterchange.length}.`,
-          },
-        ],
-        structuredContent: result,
-      };
+      const list = (subs: { symbol: string; roman: string }[]): string =>
+        subs.length === 0 ? 'none' : subs.map((c) => `${c.symbol} (${c.roman})`).join(', ');
+      const tritone = result.tritoneSub !== undefined ? list([result.tritoneSub]) : 'none';
+      const secV =
+        result.secondaryDominant !== undefined ? list([result.secondaryDominant]) : 'none';
+      return toolResult(
+        `Subs for ${chord} in ${key}: tritone sub ${tritone}; secondary dominant ${secV}; borrowed ${list(result.borrowedChords)}; modal interchange ${list(result.modalInterchange)}.`,
+        result,
+      );
     },
   );
 }

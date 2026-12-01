@@ -1,6 +1,7 @@
 import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 
+import { toolResult } from '../../result.js';
 import { getModeHandler } from './handler.js';
 import { inputSchema, outputSchema } from './schemas.js';
 
@@ -16,15 +17,10 @@ export function registerGetModeTool(server: McpServer): void {
     },
     async (input): Promise<CallToolResult> => {
       const result = await getModeHandler(input);
-      return {
-        content: [
-          {
-            type: 'text',
-            text: `${result.name} (${result.parentScale}) — intervals ${result.intervals.join(' ')}`,
-          },
-        ],
-        structuredContent: result,
-      };
+      return toolResult(
+        `${result.name} (${result.parentScale}) — intervals ${result.intervals.join(' ')}`,
+        result,
+      );
     },
   );
 }

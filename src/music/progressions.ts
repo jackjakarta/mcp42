@@ -58,7 +58,7 @@ function pickTopKey(chords: string[]): { tonic: string; mode: 'major' | 'minor' 
 export function transposeProgression(
   chords: string[],
   by: TransposeBy,
-): { chords: string[]; interval: string } {
+): { chords: string[]; interval: string; reference?: string } {
   if (chords.length === 0) {
     throw new MusicInputError('Cannot transpose an empty progression.');
   }
@@ -66,5 +66,6 @@ export function transposeProgression(
   if (result.kind !== 'chords' || !Array.isArray(result.value)) {
     throw new MusicInputError('Unexpected transpose result for chord array.');
   }
-  return { chords: result.value, interval: result.interval };
+  const ref = result.reference !== undefined ? { reference: result.reference } : {};
+  return { chords: result.value, interval: result.interval, ...ref };
 }

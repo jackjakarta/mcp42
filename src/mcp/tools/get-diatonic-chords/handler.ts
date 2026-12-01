@@ -1,17 +1,10 @@
-import {
-  chordQualityKey,
-  getKeyDetails,
-  MusicInputError,
-  parseKeyString,
-} from '../../../music/index.js';
+import { chordQualityKey, getDiatonicChordsForKey, MusicInputError } from '../../../music/index.js';
 import { type DiatonicChordsOutput } from './schemas.js';
 
 export function getDiatonicChordsHandler(key: string): DiatonicChordsOutput {
   try {
-    const parsed = parseKeyString(key);
-    const info = getKeyDetails(parsed.tonic, parsed.mode);
     return {
-      chords: info.diatonicChords.map((c) => ({
+      chords: getDiatonicChordsForKey(key).map((c) => ({
         degree: c.degree,
         roman: c.roman,
         symbol: c.symbol,

@@ -2,6 +2,7 @@ import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 
+import { toolResult } from '../../result.js';
 import { transposeToolHandler } from './handler.js';
 import { inputSchema, outputSchema } from './schemas.js';
 
@@ -26,15 +27,7 @@ export function registerTransposeTool(server: McpServer): void {
       const { subject, interval, targetKey } = inputSchema.parse(rawInput);
       const result = transposeToolHandler(subject, interval, targetKey);
       const valueText = Array.isArray(result.value) ? result.value.join(' ') : result.value;
-      return {
-        content: [
-          {
-            type: 'text',
-            text: `Transposed by ${result.interval}: ${valueText}`,
-          },
-        ],
-        structuredContent: result,
-      };
+      return toolResult(`Transposed by ${result.interval}: ${valueText}`, result);
     },
   );
 }

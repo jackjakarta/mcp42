@@ -4,7 +4,9 @@ export const inputSchema = z.object({
   key: z
     .string()
     .min(1)
-    .describe('Key as "<tonic> <mode>" — e.g. "C major", "A minor", "F# minor".'),
+    .describe(
+      'Key as "<tonic> <mode>": major, minor, or a church mode (ionian, dorian, phrygian, lydian, mixolydian, aeolian, locrian) — e.g. "C major", "F# minor", "D dorian".',
+    ),
 });
 
 export const outputSchema = z.object({
@@ -12,7 +14,11 @@ export const outputSchema = z.object({
     .array(
       z.object({
         degree: z.number().int().describe('Scale degree, 1..7.'),
-        roman: z.string().describe('Roman numeral (uppercase=major, lowercase=minor, °=dim).'),
+        roman: z
+          .string()
+          .describe(
+            'Roman numeral (uppercase=major, lowercase=minor, °=dim, +=aug). Church modes mark degrees that differ from the major scale with b/# (D dorian: i ii bIII IV v vi° bVII).',
+          ),
         symbol: z.string().describe('Diatonic chord symbol.'),
         quality: z
           .string()

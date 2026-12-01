@@ -9,7 +9,13 @@ export {
   type TransposeInput,
   type TransposeResult,
 } from './transpose.js';
-export { getKeyDetails, type DiatonicChord, type KeyInfo, type KeyMode } from './keys.js';
+export {
+  getDiatonicChordsForKey,
+  getKeyDetails,
+  type DiatonicChord,
+  type KeyInfo,
+  type KeyMode,
+} from './keys.js';
 export {
   chordQualityKey,
   keyDiatonicPCs,
