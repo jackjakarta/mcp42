@@ -26,6 +26,7 @@ describe('midiToolResult', () => {
         blob: midiBase64,
       },
     });
-    expect(r.content[0]).toMatchObject({ text: expect.stringContaining('(8 bytes)') });
+    const first = r.content[0];
+    expect(first?.type === 'text' && first.text).toContain('(8 bytes)');
   });
 });
