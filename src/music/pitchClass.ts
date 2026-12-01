@@ -87,8 +87,21 @@ export function keyDiatonicTriads(tonic: string, mode: 'major' | 'minor'): reado
   return Key.minorKey(tonic).natural.triads;
 }
 
-export function chordQualityKey(symbol: string): QualityKey {
+/**
+ * `Chord.get` measures a slash chord's intervals from the bass (`F/C` → `5P,8P,10M`), which hides
+ * its quality. This returns the same chord in root position so intervals are relative to the root.
+ */
+export function rootPositionChord(symbol: string): ReturnType<typeof Chord.get> {
   const c = Chord.get(symbol);
+  if (c.empty || c.bass === '' || c.tonic === null || c.tonic === '') return c;
+  const alias = c.aliases[0];
+  if (alias === undefined) return c;
+  const rooted = Chord.getChord(alias, c.tonic);
+  return rooted.empty ? c : rooted;
+}
+
+export function chordQualityKey(symbol: string): QualityKey {
+  const c = rootPositionChord(symbol);
   if (c.empty || c.tonic === null || c.tonic === '') return 'other';
   const ivs = new Set<string>(c.intervals);
   const has = (s: string): boolean => ivs.has(s);

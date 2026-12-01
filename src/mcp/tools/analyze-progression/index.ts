@@ -1,6 +1,7 @@
 import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 
+import { toolResult } from '../../result.js';
 import { analyzeProgressionHandler } from './handler.js';
 import { inputSchema, outputSchema } from './schemas.js';
 
@@ -23,15 +24,10 @@ export function registerAnalyzeProgressionTool(server: McpServer): void {
           : result.cadences
               .map((c) => `${c.romans[0]}->${c.romans[1]} (${c.type}) at ${c.index}`)
               .join(', ');
-      return {
-        content: [
-          {
-            type: 'text',
-            text: `Key: ${result.key}. Romans: ${result.romanNumerals.join('-')}. Cadences: ${cadenceText}.`,
-          },
-        ],
-        structuredContent: result,
-      };
+      return toolResult(
+        `Key: ${result.key}. Romans: ${result.romanNumerals.join('-')}. Cadences: ${cadenceText}.`,
+        result,
+      );
     },
   );
 }

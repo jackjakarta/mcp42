@@ -1,6 +1,7 @@
 import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 
+import { midiToolResult } from '../../result.js';
 import { generateArpeggioMidiHandler } from './handler.js';
 import { inputSchema, outputSchema } from './schemas.js';
 
@@ -17,15 +18,11 @@ export function registerGenerateArpeggioMidiTool(server: McpServer): void {
     },
     (input): CallToolResult => {
       const result = generateArpeggioMidiHandler(input);
-      return {
-        content: [
-          {
-            type: 'text',
-            text: `Arpeggio MIDI: ${input.chord} (${input.pattern}), ${input.bars} bar(s), ${input.tempo} BPM.`,
-          },
-        ],
-        structuredContent: result,
-      };
+      return midiToolResult(
+        `Arpeggio MIDI: ${input.chord} (${input.pattern}), ${input.bars} bar(s), ${input.tempo} BPM.`,
+        result,
+        `arpeggio-${input.chord}-${input.pattern}`,
+      );
     },
   );
 }

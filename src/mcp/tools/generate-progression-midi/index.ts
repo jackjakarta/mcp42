@@ -1,6 +1,7 @@
 import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 
+import { midiToolResult } from '../../result.js';
 import { generateProgressionMidiHandler } from './handler.js';
 import { inputSchema, outputSchema } from './schemas.js';
 
@@ -17,15 +18,11 @@ export function registerGenerateProgressionMidiTool(server: McpServer): void {
     },
     (input): CallToolResult => {
       const result = generateProgressionMidiHandler(input);
-      return {
-        content: [
-          {
-            type: 'text',
-            text: `Progression MIDI: ${input.chords.length} chord(s), ${input.voicing} voicing, ${input.tempo} BPM, ${(result.durationMs / 1000).toFixed(2)}s.`,
-          },
-        ],
-        structuredContent: result,
-      };
+      return midiToolResult(
+        `Progression MIDI: ${input.chords.length} chord(s), ${input.voicing} voicing, ${input.tempo} BPM, ${(result.durationMs / 1000).toFixed(2)}s.`,
+        result,
+        `progression-${input.chords.join('-')}`,
+      );
     },
   );
 }

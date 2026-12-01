@@ -4,6 +4,7 @@ export type CadenceType =
   | 'authentic'
   | 'perfect-authentic'
   | 'plagal'
+  | 'minor-plagal'
   | 'half'
   | 'deceptive'
   | 'phrygian';
@@ -73,6 +74,17 @@ export function findCadences(romans: RomanLabel[], mode: 'major' | 'minor'): Cad
     if (aBase === subdominantRoman && bBase === tonicRoman) {
       cadences.push({
         type: 'plagal',
+        index: i + 1,
+        chords: [a.chord, b.chord],
+        romans: [a.roman, b.roman],
+      });
+      continue;
+    }
+
+    // Minor plagal (iv → I): the borrowed minor subdominant resolving in a major key.
+    if (mode === 'major' && aBase === 'iv' && bBase === tonicRoman) {
+      cadences.push({
+        type: 'minor-plagal',
         index: i + 1,
         chords: [a.chord, b.chord],
         romans: [a.roman, b.roman],

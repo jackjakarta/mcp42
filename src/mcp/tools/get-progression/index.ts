@@ -1,6 +1,7 @@
 import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 
+import { toolResult } from '../../result.js';
 import { getProgressionHandler } from './handler.js';
 import { inputSchema, outputSchema } from './schemas.js';
 
@@ -16,15 +17,7 @@ export function registerGetProgressionTool(server: McpServer): void {
     },
     async (input): Promise<CallToolResult> => {
       const result = await getProgressionHandler(input);
-      return {
-        content: [
-          {
-            type: 'text',
-            text: `${result.name} — ${result.romanNumerals.join(' ')}`,
-          },
-        ],
-        structuredContent: result,
-      };
+      return toolResult(`${result.name} — ${result.romanNumerals.join(' ')}`, result);
     },
   );
 }

@@ -4,6 +4,7 @@ const cadenceTypeSchema = z.enum([
   'authentic',
   'perfect-authentic',
   'plagal',
+  'minor-plagal',
   'half',
   'deceptive',
   'phrygian',

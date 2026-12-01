@@ -17,7 +17,7 @@ export const inputSchema = z
       .min(1)
       .optional()
       .describe(
-        'Target key tonic like "G", "Bb". The interval is computed from the subject\'s current tonic to this key.',
+        'Target like "G", "Bb", or a key like "Eb major" / "C minor". A bare tonic is measured from the subject\'s root (a chord array\'s first chord). A key with a mode moves a chord array key-to-key: from its detected key, via the relative major/minor if the modes differ.',
       ),
   })
   .refine((v) => (v.interval === undefined) !== (v.targetKey === undefined), {
@@ -30,6 +30,12 @@ export const outputSchema = z.object({
     .union([z.string(), z.array(z.string())])
     .describe('Transposed value, same shape as the input subject.'),
   interval: z.string().describe('The interval applied (resolved from `targetKey` if used).'),
+  reference: z
+    .string()
+    .optional()
+    .describe(
+      'What the interval was measured from (only when `targetKey` is used), e.g. "C major (detected key)".',
+    ),
 });
 
 export type TransposeToolInput = z.infer<typeof inputSchema>;

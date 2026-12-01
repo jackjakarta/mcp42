@@ -2,6 +2,7 @@ import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 
+import { toolResult } from '../../result.js';
 import { detectKeyHandler } from './handler.js';
 import { inputSchema, outputSchema } from './schemas.js';
 
@@ -33,10 +34,7 @@ export function registerDetectKeyTool(server: McpServer): void {
         top !== undefined
           ? `Top key: ${top.key} (score ${top.score}).${runners !== '' ? ` Runners-up: ${runners}.` : ''}`
           : 'No candidates.';
-      return {
-        content: [{ type: 'text', text }],
-        structuredContent: result,
-      };
+      return toolResult(text, result);
     },
   );
 }

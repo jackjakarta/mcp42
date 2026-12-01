@@ -1,6 +1,7 @@
 import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 
+import { midiToolResult } from '../../result.js';
 import { generateBasslineMidiHandler } from './handler.js';
 import { inputSchema, outputSchema } from './schemas.js';
 
@@ -17,15 +18,11 @@ export function registerGenerateBasslineMidiTool(server: McpServer): void {
     },
     (input): CallToolResult => {
       const result = generateBasslineMidiHandler(input);
-      return {
-        content: [
-          {
-            type: 'text',
-            text: `Bassline MIDI: ${input.style} over ${input.chords.length} chord(s), ${input.tempo} BPM.`,
-          },
-        ],
-        structuredContent: result,
-      };
+      return midiToolResult(
+        `Bassline MIDI: ${input.style} over ${input.chords.length} chord(s), ${input.tempo} BPM.`,
+        result,
+        `bassline-${input.style}`,
+      );
     },
   );
 }

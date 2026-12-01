@@ -1,6 +1,7 @@
 import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 
+import { toolResult } from '../../result.js';
 import { getChordHandler } from './handler.js';
 import { inputSchema, outputSchema } from './schemas.js';
 
@@ -18,15 +19,10 @@ export function registerGetChordTool(server: McpServer): void {
     ({ symbol }): CallToolResult => {
       const info = getChordHandler(symbol);
       const bassLine = info.bass !== undefined ? ` / ${info.bass}` : '';
-      return {
-        content: [
-          {
-            type: 'text',
-            text: `${symbol}${bassLine}: ${info.quality}, notes ${info.notes.join(' ')}`,
-          },
-        ],
-        structuredContent: info,
-      };
+      return toolResult(
+        `${symbol}${bassLine}: ${info.quality}, notes ${info.notes.join(' ')}`,
+        info,
+      );
     },
   );
 }

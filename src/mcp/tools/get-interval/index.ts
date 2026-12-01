@@ -1,6 +1,7 @@
 import { type McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 
+import { toolResult } from '../../result.js';
 import { getIntervalHandler } from './handler.js';
 import { inputSchema, outputSchema } from './schemas.js';
 
@@ -16,15 +17,7 @@ export function registerGetIntervalTool(server: McpServer): void {
     },
     ({ from, to }): CallToolResult => {
       const info = getIntervalHandler(from, to);
-      return {
-        content: [
-          {
-            type: 'text',
-            text: `${from} → ${to}: ${info.name} (${info.semitones} semitones)`,
-          },
-        ],
-        structuredContent: info,
-      };
+      return toolResult(`${from} → ${to}: ${info.name} (${info.semitones} semitones)`, info);
     },
   );
 }

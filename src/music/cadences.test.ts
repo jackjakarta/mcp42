@@ -21,6 +21,20 @@ describe('findCadences', () => {
     expect(cadences[0]?.type).toBe('authentic');
   });
 
+  it('detects minor-plagal iv→I in a major key', () => {
+    const labels = labelProgression(['C', 'Fm', 'C'], CMAJ);
+    expect(labels.map((l) => l.roman)).toEqual(['I', 'iv', 'I']);
+    const cadences = findCadences(labels, 'major');
+    expect(cadences).toHaveLength(1);
+    expect(cadences[0]?.type).toBe('minor-plagal');
+    expect(cadences[0]?.index).toBe(2);
+  });
+
+  it('keeps iv→i in a minor key as plain plagal', () => {
+    const labels = labelProgression(['Dm', 'Am'], AMIN);
+    expect(findCadences(labels, 'minor')[0]?.type).toBe('plagal');
+  });
+
   it('detects plagal IV→I', () => {
     const labels = labelProgression(['F', 'C'], CMAJ);
     const cadences = findCadences(labels, 'major');
