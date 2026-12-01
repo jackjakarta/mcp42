@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   mirror:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - name: Load 1password secrets
